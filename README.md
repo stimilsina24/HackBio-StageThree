@@ -28,8 +28,8 @@ The analysis was executed using a standard Scanpy pipeline within a Jupyter Note
 ### Phase 1: Pre-processing & Annotation
 1.  **Setup:** Import necessary libraries (Scanpy, Anndata, bbknn, Decoupler, Pandas, etc.).
 2.  **QC & Filtering:** * Assessed metrics: Mitochondrial (%MT), Ribosomal (%RB), and Hemoglobin (%HB) content.
-    * Removed low-quality cells: `%MT < 5`, `%RB < 10`, `%HB < 5`.
-    * Removed doublets/empty wells: `Gene counts > 200`, `Cells > 20`.
+    * Removed low-quality cells: `%MT < 10`.
+    * Removed doublets/empty wells: `Gene counts > 200`, `Cells > 3`.
 3.  **Feature Selection:** Identification of Highly Variable Genes (HVGs).
 4.  **Dimensionality Reduction:** Principal Component Analysis (PCA).
 5.  **Clustering:** UMAP projection and Leiden clustering.
