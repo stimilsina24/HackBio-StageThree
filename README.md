@@ -39,19 +39,30 @@ The analysis was executed using a standard Scanpy pipeline within a Jupyter Note
 ### Phase 2: Figure Replication (Ravindra et al.)
 8.  **Integration:** Concatenated samples to create a merged AnnData object.
 9.  **Batch Correction:** Applied **BB-kNN** to align batches, mirroring the paper's methodology.
+    * **Before batch correction** <br>
+    <img src="figures/covid_adata_batch-effect.png" style="width: 70%; height: auto;" alt="umap-batch-effect">
+
+    * **After batch correction** <br>
+    <img src="figures/covid_adata_umap_batch-corrected.png" style="width: 70%; height: auto;" alt="umap-batch-effect">
+
 10. **Visualization & Plotting:**
     * **Figure 3A:** UMAP visualization of annotated cell types.
+    <img src="figures/Fig3a-covid_adata_umap_annotated.png" style="width: 850%; height: auto;" alt="umap_annotated">
     * **Figure 3B:** Stacked violin plots of cell type markers.
+    ![Fig-3B](figures/Fig3b-Cell_annotation_violin.png)
     * **Figure 4A:** UMAP overlay of *ACE2* and protease expression.
+    ![Fig-4A](figures/Fig4a-UMAP-gene-expr.png)
     * **Figure 4B:** Heatmap of *ACE2* and related genes in ciliated cells.
-
+    <img src="figures/Fig4b-ciliated_heatmap.png" style="width: 50%; height: 50%;" alt="ciliated_hm"><br>
+    
 ---
 
 ## 🔬 Findings
 
 ### 1. Cellular Composition Changes
-We observed distinct shifts in cell population abundance across the infection timeline:
-
+**Figure:** Barplot of proportional change in cell composition per sample.
+<img src="figures/cell_comp_samples.png" style="width: 80%; height: 80%;" alt="cell_comp"><br><br>
+**We observed distinct shifts in cell population abundance across the infection timeline(see Figure above):**
 * **Mock:** Diverse epithelial landscape including Airway Epithelial, Goblet, Basal, Ciliated, Clara, and Ionocytes.
 * **Infection Response (1–3 dpi):**
     * **📈 Increased:** Ciliated cells (dramatic increase), Goblet cells (peak at Day 2), and Neuroendocrine cells.
@@ -66,8 +77,24 @@ The observed population dynamics align with known physiological responses to SAR
 > **Note on Discrepancies:** Our analysis detected "Alveolar macrophages," "Pulmonary Alveolar Type I/II," and "Mesothelial cells." As the dataset is derived from a Bronchial Epithelial cell line, these are likely annotation artifacts arising from the reference database (PanglaoDB). Additionally, unlike the original paper, **Tuft cells** were not identified, likely due to differences in the marker database or resolution.
 
 ### 3. Marker Analysis: ACE2 & ENO2
+**A) Figure:** ACE2 and ENO2 levels with infection timeline
+<p style="text-align: center;"><b>Mock</b><br>
+<img src="figures/umap_mock_ACE2_ENO2.png" style="width: 90%; height: 80%;" alt="ACE2_ENO2_mock"><br>
+<p style="text-align: center;"><b>1dpi</b><br>
+<img src="figures/umap_1dpi_ACE2_ENO2.png" style="width: 90%; height: 80%;" alt="ACE2_ENO2_1day"><br>
+<p style="text-align: center;"><b>2dpi</b><br>
+<img src="figures/umap_2dpi_ACE2_ENO2.png" style="width: 90%; height: 80%;" alt="ACE2_ENO2_1day"><br>
+<p style="text-align: center;"><b>3dpi</b><br>
+<img src="figures/umap_3dpi_ACE2_ENO2.png" style="width: 90%; height: 80%;" alt="ACE2_ENO2_1day"><br><br>
+</p>
+
 * **ACE2 (Viral Entry):** *ACE2* serves as a reliable marker for infection susceptibility. While overall expression is low, the number of *ACE2+* cells and expression levels increase over time compared to Mock samples.
 * **ENO2:** In contrast to *ACE2*, *ENO2* is highly expressed in Mock samples but is dramatically downregulated upon infection, showing an inverse correlation.
+
+**B) Figure:** Trajectory and PAGA analysis for dynamic changes in ACE2 during day3 of infection
+<img src="figures/TA_PAGA_pseudotime.png" alt="Traj_Pseudo_PAGA_3dpi"><br><br>
+</p>
+
 * **Target Populations:** Pseudotime analysis at **3 dpi** reveals that **Airway Goblet cells** have the highest *ACE2* abundance. Biologically, this suggests Goblet cells are primary targets for viral entry in this model; their neutralization may facilitate deeper tissue infiltration.
 
 ---
