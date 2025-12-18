@@ -47,12 +47,12 @@ The analysis was executed using a standard Scanpy pipeline within a Jupyter Note
 
 10. **Visualization & Plotting:**
     * **Figure 3A:** UMAP visualization of annotated cell types.
-    <img src="figures/Fig3a-covid_adata_umap_annotated.png" style="width: 850%; height: auto;" alt="umap_annotated">
+    <img src="figures/Fig3a-covid_adata_umap_annotated.png" style="width: 850%; height: auto;" alt="umap_annotated"> <br>
     * **Figure 3B:** Stacked violin plots of cell type markers.
     ![Fig-3B](figures/Fig3b-Cell_annotation_violin.png)
     * **Figure 4A:** UMAP overlay of *ACE2* and protease expression.
     ![Fig-4A](figures/Fig4a-UMAP-gene-expr.png)
-    * **Figure 4B:** Heatmap of *ACE2* and related genes in ciliated cells.
+    * **Figure 4B:** Heatmap of *ACE2* and related genes in ciliated cells. <br>
     <img src="figures/Fig4b-ciliated_heatmap.png" style="width: 50%; height: 50%;" alt="ciliated_hm"><br>
     
 ---
@@ -78,6 +78,7 @@ The observed population dynamics align with known physiological responses to SAR
 
 ### 3. Marker Analysis: ACE2 & ENO2
 **A) Figure:** ACE2 and ENO2 levels with infection timeline
+
 <p style="text-align: center;"><b>Mock</b><br>
 <img src="figures/umap_mock_ACE2_ENO2.png" style="width: 90%; height: 80%;" alt="ACE2_ENO2_mock"><br>
 <p style="text-align: center;"><b>1dpi</b><br>
